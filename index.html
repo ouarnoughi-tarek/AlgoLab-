@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>AlgoLab – مختبر الخوارزميات</title>
+<meta name="claude:search" content="AlgoLab: سبورة رقمية تفاعلية لتدريس الخوارزميات (Algorithmique) للسنة الأولى ثانوي. دروس مع QCM، محاكي حقيقي للخوارزميات خطوة بخطوة، مخططات انسيابية متزامنة، أمثلة جاهزة، عدسة Spotlight وأدوات للأستاذ. تصميم داكن وفاتح.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2ff;--cd:rgba(255,255,255,.8);--g1:#a5b4fc66;--g2:#f9a8d466;--g3:#7dd3fc55;--p1:#4f46e5;--p2:#06b6d4;--glow:rgba(79,70,229,.35);--flb:#fff;--gl:rgba(255,255,255,.72);--fg:#0f172a;--mu:#64748b;--bd:#e2e8f0;--bl:#2563eb;--gr:#16a34a;--or:#ea580c;--pu:#9333ea;--rd:#dc2626;--ed:#f1f5f9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#070b1a;--cd:rgba(40,32,96,.42);--g1:#7c3aed77;--g2:#06b6d44d;--g3:#ec489955;--p1:#8b5cf6;--p2:#ec4899;--glow:rgba(192,132,252,.65);--flb:#e9ecff;--gl:rgba(16,12,44,.55);--fg:#f1f5f9;--mu:#a9b6d8;--bd:rgba(167,139,250,.3);--ed:rgba(8,10,32,.6);--bl:#67e8f9;--gr:#4ade80;--or:#fbbf24;--pu:#f0abfc;--rd:#fb7185}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#070b1a;--cd:rgba(40,32,96,.42);--g1:#7c3aed77;--g2:#06b6d44d;--g3:#ec489955;--p1:#8b5cf6;--p2:#ec4899;--glow:rgba(192,132,252,.65);--flb:#e9ecff;--gl:rgba(16,12,44,.55);--fg:#f1f5f9;--mu:#a9b6d8;--bd:rgba(167,139,250,.3);--ed:rgba(8,10,32,.6);--bl:#67e8f9;--gr:#4ade80;--or:#fbbf24;--pu:#f0abfc;--rd:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 520px at 85% -5%,var(--g1),transparent),radial-gradient(800px 520px at 5% 8%,var(--g2),transparent),radial-gradient(800px 560px at 50% 115%,var(--g3),transparent),var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:90px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+header b{font-size:1.3em}.sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:10px;padding:5px 12px;transition:.15s}
+button:hover{border-color:var(--bl)}button.on,.pri{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-color:transparent;box-shadow:0 0 18px -3px var(--glow)}
+main{padding:16px;max-width:1500px;margin:auto}.tab[hidden]{display:none}
+#tl{display:grid;grid-template-columns:230px 1fr;gap:16px}#ls{display:flex;flex-direction:column;gap:6px}#ls button{text-align:right;border-radius:12px}#ls small{display:block;color:var(--mu);font-size:.7em;direction:ltr;text-align:right}#ls .on small{color:#dbeafe}
+.card,#lc{background:var(--cd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:20px;padding:18px;box-shadow:0 10px 30px -12px rgba(79,70,229,.25)}h2{margin:.2em 0;color:var(--bl)}h3{margin:1em 0 .3em;color:var(--pu)}.fr{font-size:.6em;color:var(--mu);direction:ltr;display:inline-block}
+pre{margin:0}.code,.out{background:var(--ed);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font:14px/1.7 ui-monospace,Consolas,monospace;overflow:auto;direction:ltr;text-align:left;white-space:pre}
+i{font-style:normal}.c{color:var(--mu)}.s{color:var(--gr)}.n{color:var(--or)}.a{color:var(--rd);font-weight:700}.g{color:var(--gr);font-weight:700}.b{color:var(--bl);font-weight:700}.o{color:var(--or);font-weight:700}.v{color:var(--pu)}.t{color:#0891b2}.x{color:var(--mu);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.col{display:flex;flex-direction:column;gap:10px;min-width:0}.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ed{position:relative;height:380px;overflow:hidden;background:var(--ed);border:1px solid var(--bd);border-radius:12px;font:15px/24px ui-monospace,Consolas,monospace}
+#hl{position:absolute;top:0;left:0;margin:0;padding:8px 0;min-width:100%;counter-reset:l;pointer-events:none;white-space:pre;font:inherit}
+.ln{height:24px;white-space:pre;padding-right:10px}.ln::before{counter-increment:l;content:counter(l);display:inline-block;width:2.4em;margin-right:.8em;text-align:right;color:var(--mu)}
+.ln.cur{background:#fde04755;box-shadow:inset 3px 0 var(--or)}.ln.er{background:#dc262633}
+#ta{position:absolute;inset:0;width:100%;height:100%;background:transparent;color:transparent;caret-color:var(--fg);border:0;outline:0;resize:none;padding:8px 10px 8px 3.8em;font:inherit;white-space:pre;overflow:auto;direction:ltr;text-align:left}
+#err{color:var(--rd);font-weight:700}input[type=text],#inp{font:inherit;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;direction:ltr}
+.fl{overflow:auto;max-height:520px;background:var(--flb);border:1px solid var(--bd);border-radius:12px;padding:6px}.fl svg{width:calc(var(--z,1)*100%);max-width:none;display:block;margin:auto;min-width:300px}
+.fn{cursor:pointer}.fn.on>:first-child{fill:#fde047!important;stroke:#ca8a04!important}.finfo{color:var(--mu);font-size:.85em;min-height:1.5em}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:3px 10px;text-align:center}td.ch{background:#fde04766;font-weight:700}.hid{filter:blur(9px)}
+.op{display:block;width:100%;text-align:right;margin:5px 0;border-width:2px}.op.ok{background:#16a34a33;border-color:var(--gr)}.op.ko{background:#dc262633;border-color:var(--rd)}
+.q{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:10px 0}.sm{font-size:.8em}.sc{font-weight:700;font-size:1.1em;margin:10px 0}body.hs .sol{filter:blur(8px)}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+#tb{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:96vw;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:6px 8px;box-shadow:0 8px 30px #0005}
+#tb button{padding:4px 9px}#spset{display:none;gap:8px;font-size:.8em;align-items:center}
+#spo{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;--x:50%;--y:50%;--r:160px;--d:.75;--b:3px;background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent calc(var(--r) - 4px),rgba(0,0,0,var(--d)) calc(var(--r) + 40px));backdrop-filter:blur(var(--b));-webkit-backdrop-filter:blur(var(--b));-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent calc(var(--r) - 4px),#000 calc(var(--r) + 40px));mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent calc(var(--r) - 4px),#000 calc(var(--r) + 40px))}
+#cv{position:fixed;inset:0;z-index:80;pointer-events:none}
+body.tm header b,body.tm header label{display:none}body.tm main{max-width:none}
+@media(max-width:900px){#tl,.g2{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>🧪 AlgoLab</b><nav class="bar"><button data-t="l" class="on">📖 الدروس</button><button data-t="s">⚙️ المحاكي</button><button data-t="e">🧩 الأمثلة</button></nav><span class="sp"></span>
+<label><input type="checkbox" id="grp"> الوضع الجماعي (QCM)</label><button id="teach">🎓 Teaching Mode</button><button id="th">🌓</button><button id="fs">⛶</button></header>
+<main>
+<section id="tl" class="tab"><aside id="ls"></aside><article id="lc"></article></section>
+<section id="ts" class="tab" hidden><div class="g2">
+<div class="col"><div class="bar"><button id="run" class="pri">▶ تشغيل</button><button id="stp">⏭ خطوة</button><button id="pse">⏸ إيقاف</button><button id="rst">↺ إعادة</button><label>السرعة <input type="range" id="spd" min="1" max="10" value="5"></label><label><input type="checkbox" id="prd"> وضع توقع النتيجة</label></div>
+<div class="ed" dir="ltr"><pre id="hl"></pre><textarea id="ta" spellcheck="false"></textarea></div>
+<label>المدخلات (Lire) مفصولة بفراغ: <input id="inp"></label><div id="err"></div></div>
+<div class="col"><div class="bar"><b>المخطط الانسيابي (متزامن)</b><button id="zi">＋</button><button id="zo">－</button></div><div class="fl" id="fl2"></div><div class="finfo">اضغط على رمز لشرحه</div>
+<div class="card"><b>الذاكرة Variables</b><div id="vars"></div></div><div class="card"><b>المخرجات Écrire</b><pre class="out" id="out"></pre><button id="rev" hidden>👁 كشف النتيجة</button></div></div></div></section>
+<section id="te" class="tab" hidden><div class="ex" id="exl"></div></section>
+</main>
+<div id="spo"></div><canvas id="cv"></canvas>
+<div id="tb"><button data-a="ptr" title="مؤشر">🖱</button><button data-a="sp" title="Spotlight (S)">🔦</button><button data-a="pin" title="تثبيت الدائرة (F)">📌</button><button data-a="pen" title="قلم">✏️</button><button data-a="er" title="ممحاة">🧽</button><button data-a="clr" title="مسح الرسم">🗑</button><button data-a="tmr" id="tmr">⏱</button><button data-a="hs" title="إخفاء/إظهار الحلول">🙈</button><button data-a="fp">A+</button><button data-a="fm">A−</button><button data-a="pv">▶</button><button data-a="nv">◀</button>
+<span id="spset"><label>الحجم<input type="range" id="s1" min="60" max="420" value="160"></label><label>العتمة<input type="range" id="s2" min="0" max="100" value="75"></label><label>الضبابية<input type="range" id="s3" min="0" max="12" value="3"></label></span></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ST={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const TY=new Set(['entier','reel','chaine','caractere','booleen']),TN={entier:'Entier',reel:'Réel',chaine:'Chaîne',caractere:'Caractère',booleen:'Booléen',const:'Constante'};
+/* ===== Interpreter ===== */
+function px(src,ln,list){
+ if(!src.trim())return list?[]:(()=>{throw{line:ln,msg:'تعبير ناقص'}})();
+ const T=[],r=/\s*("[^"]*"|\d+(?:\.\d+)?|[\p{L}_][\p{L}\p{N}_]*|<>|<=|>=|[-+*\/()=<>,])/uy;let m,p=0;
+ while(p<src.length&&(r.lastIndex=p,m=r.exec(src))){T.push(m[1]);p=r.lastIndex}
+ if(src.slice(p).trim())throw{line:ln,msg:'رمز غير مفهوم في التعبير: '+src.slice(p).trim()[0]};
+ let i=0;const pk=()=>T[i],lw=()=>T[i]&&N(T[i]),bad=m=>{throw{line:ln,msg:m}};
+ const or=()=>{let a=and();while(lw()=='ou'){i++;const x=a,y=and();a=E=>x(E)||y(E)}return a};
+ const and=()=>{let a=nt();while(lw()=='et'){i++;const x=a,y=nt();a=E=>x(E)&&y(E)}return a};
+ const nt=()=>{if(lw()=='non'){i++;const x=nt();return E=>!x(E)}return cmp()};
+ const cmp=()=>{const a=add(),o=pk();if(['=','<>','<','>','<=','>='].includes(o)){i++;const y=add();return E=>{const u=a(E),v=y(E);switch(o){case'=':return u===v;case'<>':return u!==v;case'<':return u<v;case'>':return u>v;case'<=':return u<=v;default:return u>=v}}}return a};
+ const add=()=>{let a=mul();while(pk()=='+'||pk()=='-'){const o=T[i++],x=a,y=mul();a=E=>{const u=x(E),v=y(E);return o=='+'?(typeof u=='string'||typeof v=='string'?''+u+v:u+v):u-v}}return a};
+ const mul=()=>{let a=un();while(['*','/','div','mod'].includes(lw())){const o=lw();i++;const x=a,y=un();a=E=>{const u=x(E),v=y(E);if(o!='*'&&v===0)throw{line:ln,msg:'القسمة على الصفر'};return o=='*'?u*v:o=='/'?u/v:o=='div'?Math.trunc(u/v):u%v}}return a};
+ const un=()=>{if(pk()=='-'){i++;const x=un();return E=>-x(E)}return at()};
+ const at=()=>{const t=T[i++];if(t===undefined)bad('تعبير ناقص');if(t=='('){const x=or();if(T[i++]!=')')bad('القوس ")" مفقود');return x}
+  if(t[0]=='"'){const s=t.slice(1,-1);return()=>s}if(/^\d/.test(t)){const n=+t;return()=>n}
+  const w=N(t);if(w=='vrai')return()=>true;if(w=='faux')return()=>false;
+  if(/^[\p{L}_]/u.test(t)){const nm=t.toLowerCase();return E=>{const v=E[nm];if(!v)throw{line:ln,msg:`المتغير ${t} غير معرَّف (لم يُصرَّح به)`};if(v.v===undefined)throw{line:ln,msg:`المتغير ${t} لم تُسند له قيمة بعد`};return v.v}}
+  bad('رمز غير متوقع: '+t)};
+ const f=or(),arr=[f];if(list)while(pk()==','){i++;arr.push(or())}
+ if(i<T.length)bad('تعبير غير مكتمل قرب: '+T[i]);return list?arr:f}
+function parse(src){
+ const L=src.split('\n').map((t,i)=>({i:i+1,t:t.replace(/\/\/.*$/,'').trim()})).filter(l=>l.t);let k=0;const P={decl:[],consts:[],body:[]};
+ const fw=l=>(N(l.t).replace(/’/g,"'").match(/^[\p{L}_']+/u)||[''])[0];
+ const last=()=>L.length?L[L.length-1].i:1;
+ function dec(t,ln){const m=t.match(/^(.+?)\s*:\s*(\p{L}+)$/u);if(!m)throw{line:ln,msg:'تصريح غير صحيح، مثال: a, b : Entier'};const ty=N(m[2]);if(!TY.has(ty))throw{line:ln,msg:'نوع غير معروف: '+m[2]};
+  m[1].split(',').forEach(x=>{x=x.trim();if(!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(x))throw{line:ln,msg:'اسم متغير غير صالح: '+x};P.decl.push({n:x,ty})})}
+ function end(w,ln,nm){if(k>=L.length||fw(L[k])!=w)throw{line:ln,msg:nm+' مفقودة لإغلاق التعليمة'};k++}
+ function blk(ends){const o=[];while(k<L.length&&!ends.includes(fw(L[k])))o.push(st());return o}
+ function st(){const l=L[k++],w=fw(l),t=l.t,ln=l.i;let m;
+  if(w=='lire'||w=='ecrire'){m=t.match(/^[\p{L}]+\s*\((.*)\)\s*$/u);if(!m)throw{line:ln,msg:'صيغة خاطئة، مثال: Lire(a) أو Écrire("نص", a)'};
+   if(w=='lire'){const vs=m[1].split(',').map(x=>x.trim());if(vs.some(x=>!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(x)))throw{line:ln,msg:'Lire تقبل أسماء متغيرات فقط'};return{t:'lire',line:ln,vs,txt:`Lire(${vs.join(', ')})`}}
+   return{t:'ecr',line:ln,fs:px(m[1],ln,true),txt:`Écrire(${m[1]})`}}
+  if(w=='si'){m=t.match(/^si\s+(.+?)\s+alors$/i);if(!m)throw{line:ln,msg:'الصيغة: Si شرط Alors'};const a=blk(['sinon','finsi']);let b=null;if(k<L.length&&fw(L[k])=='sinon'){k++;b=blk(['finsi'])}end('finsi',ln,'FinSi');return{t:'if',line:ln,txt:m[1]+' ?',f:px(m[1],ln),a,b}}
+  if(w=='pour'){m=t.match(/^pour\s+([\p{L}_][\p{L}\p{N}_]*)\s*(?:de|←|<-|:=)\s*(.+?)\s+[àa]\s+(.+?)(?:\s+pas\s+(.+?))?\s+faire$/iu);if(!m)throw{line:ln,msg:'الصيغة: Pour i de 1 à N Faire'};
+   const a=blk(['finpour']);end('finpour',ln,'FinPour');return{t:'for',line:ln,v:m[1].toLowerCase(),vn:m[1],f1:px(m[2],ln),f2:px(m[3],ln),f3:m[4]?px(m[4],ln):null,t1:m[2],t2:m[3],t3:m[4]||'1',neg:m[4]&&m[4].trim()[0]=='-',a}}
+  if(w=='tant'){m=t.match(/^tant\s+que\s+(.+?)\s+faire$/i);if(!m)throw{line:ln,msg:'الصيغة: Tant que شرط Faire'};const a=blk(['fintantque']);end('fintantque',ln,'FinTantQue');return{t:'wh',line:ln,txt:m[1]+' ?',f:px(m[1],ln),a}}
+  if(w=='repeter'){const a=blk(["jusqu'a",'jusqua']);if(k>=L.length)throw{line:ln,msg:"Jusqu'à مفقودة لإغلاق Répéter"};const c=L[k++];m=c.t.match(/^jusqu['’]?\s*[àa]\s+(.+)$/i);if(!m)throw{line:c.i,msg:"الصيغة: Jusqu'à شرط"};return{t:'rp',line:ln,cl:c.i,txt:m[1]+' ?',f:px(m[1],c.i),a}}
+  m=t.match(/^([\p{L}_][\p{L}\p{N}_]*)\s*(?:←|<-|:=)\s*(.+)$/u);if(m)return{t:'asg',line:ln,v:m[1],f:px(m[2],ln),txt:`${m[1]} ← ${m[2]}`};
+  throw{line:ln,msg:'تعليمة غير مفهومة: '+t.split(/\s/)[0]}}
+ if(L[k]&&fw(L[k])=='algorithme')k++;
+ while(k<L.length&&fw(L[k])!='debut'){const l=L[k++],n=fw(l);
+  if(n=='variables'||n=='variable'||n=='var'){const r=l.t.replace(/^\S+\s*/,'');if(r)dec(r,l.i)}
+  else if(n=='constante'||n=='const'){const m=l.t.match(/^\S+\s+([\p{L}_][\p{L}\p{N}_]*)\s*(?:=|←|<-)\s*(.+)$/u);if(!m)throw{line:l.i,msg:'الصيغة: Constante PI = 3.14'};P.consts.push({n:m[1],f:px(m[2],l.i)})}
+  else dec(l.t,l.i)}
+ if(k>=L.length)throw{line:last(),msg:'كلمة Début مفقودة'};k++;P.body=blk(['fin']);
+ if(k>=L.length||fw(L[k])!='fin')throw{line:last(),msg:'كلمة Fin مفقودة'};return P}
+const fmt=v=>typeof v=='boolean'?(v?'Vrai':'Faux'):typeof v=='number'?String(+v.toFixed(10)):String(v);
+const bo=(v,ln)=>{if(typeof v!='boolean')throw{line:ln,msg:'الشرط يجب أن يكون منطقياً (Vrai/Faux)'};return v};
+const chk=(g,ln)=>{if(++g.n>2e5)throw{line:ln,msg:'حلقة لا نهائية محتملة: تجاوز عدد الخطوات المسموح'}};
+function setv(env,nm,val,ln){const v=env[nm.toLowerCase()];if(!v)throw{line:ln,msg:`المتغير ${nm} غير معرَّف`};if(v.ty=='const')throw{line:ln,msg:'لا يمكن تعديل ثابت'};
+ const tv=typeof val,ty=v.ty,ok=ty=='entier'?(tv=='number'&&Number.isInteger(val)):ty=='reel'?tv=='number':ty=='booleen'?tv=='boolean':tv=='string';
+ if(!ok)throw{line:ln,msg:`خطأ في النوع: لا يمكن إسناد ${fmt(val)} إلى ${v.n} من نوع ${TN[ty]}`};v.v=val}
+function conv(ty,raw,ln,nm){let v;if(ty=='entier'&&/^-?\d+$/.test(raw))v=+raw;else if(ty=='reel'&&raw!==''&&!isNaN(+raw.replace(',','.')))v=+raw.replace(',','.');else if(ty=='booleen'&&/^(vrai|faux)$/i.test(raw))v=raw.toLowerCase()=='vrai';else if(ty=='chaine'||ty=='caractere')v=raw;
+ if(v===undefined)throw{line:ln,msg:`القيمة المُدخلة "${raw}" لا تناسب نوع ${nm} (${TN[ty]})`};return v}
+function* ex(L,env,io,g){for(const s of L){yield s.line;chk(g,s.line);
+ switch(s.t){
+ case'asg':setv(env,s.v,s.f(env),s.line);break;
+ case'lire':for(const v of s.vs){const d=env[v.toLowerCase()];if(!d)throw{line:s.line,msg:`المتغير ${v} غير معرَّف`};const raw=io.inp();if(raw===undefined)throw{line:s.line,msg:'لا توجد قيمة إدخال كافية: أضف قيماً في خانة المدخلات'};setv(env,v,conv(d.ty,raw,s.line,v),s.line)}break;
+ case'ecr':io.out(s.fs.map(f=>fmt(f(env))).join(''));break;
+ case'if':{if(bo(s.f(env),s.line))yield*ex(s.a,env,io,g);else if(s.b)yield*ex(s.b,env,io,g);break}
+ case'wh':while(bo(s.f(env),s.line)){yield*ex(s.a,env,io,g);yield s.line;chk(g,s.line)}break;
+ case'for':{const a=s.f1(env),b=s.f2(env),p=s.f3?s.f3(env):1;if(p===0)throw{line:s.line,msg:'الخطوة pas لا يمكن أن تساوي 0'};setv(env,s.v,a,s.line);
+  for(;;){const x=env[s.v].v;if(p>0?x>b:x<b)break;yield*ex(s.a,env,io,g);yield s.line;chk(g,s.line);setv(env,s.v,env[s.v].v+p,s.line)}break}
+ case'rp':do{yield*ex(s.a,env,io,g);yield s.cl;chk(g,s.line)}while(!bo(s.f(env),s.cl));break}}}
+/* ===== Flowchart ===== */
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function flow(P){const NS=[],ES=[],W=150,xe=k=>k=='d'?80:W/2+(k=='io'?10:0);
+ const nd=(k,x,y,t,l)=>{const h=k=='d'?58:38;NS.push({k,x,y,t,l,h});return{top:y,bot:y+h,mid:y+h/2}};
+ const lk=(ps,x,y)=>ps.forEach(p=>{let d;if(p.t=='r')d=`M${p.x} ${p.y}H${x}V${y}`;else if(p.t=='e')d=`M${p.x} ${p.y}H${p.x+p.dx}V${y-16}H${x}V${y}`;else d=p.x==x?`M${p.x} ${p.y}V${y}`:`M${p.x} ${p.y}V${y-16}H${x}V${y}`;
+  ES.push({d,lab:p.lab,lx:p.x+(p.t=='b'?6:8),ly:p.y+(p.t=='b'?16:-5)})});
+ function seq(L,cx,y,d,pend){let bot=y-34;const off=Math.max(110,190-d*35);
+  const it=L.flatMap(s=>s.t=='for'?[{t:'asg',line:s.line,txt:`${s.vn} ← ${s.t1}`},{t:'wh',line:s.line,txt:`${s.vn} ${s.neg?'≥':'≤'} ${s.t2} ?`,a:[...s.a,{t:'asg',line:s.line,txt:`${s.vn} ← ${s.vn} + ${s.t3}`}]}]:[s]);
+  for(const s of it){const ny=bot+34;
+   if(s.t=='if'){const n=nd('d',cx,ny,s.txt,s.line);lk(pend,cx,n.top);const y0=n.bot+26;
+    const a=s.a.length?seq(s.a,cx-off,y0,d+1,[{x:cx-80,y:n.mid,t:'r',lab:'Oui'}]):{y:n.bot,pend:[{x:cx-80,y:n.mid,t:'e',dx:80-off,lab:'Oui'}]};
+    const b=s.b&&s.b.length?seq(s.b,cx+off,y0,d+1,[{x:cx+80,y:n.mid,t:'r',lab:'Non'}]):{y:n.bot,pend:[{x:cx+80,y:n.mid,t:'e',dx:off-80,lab:'Non'}]};
+    pend=[...a.pend,...b.pend];bot=Math.max(n.bot,a.y,b.y)}
+   else if(s.t=='wh'){const n=nd('d',cx,ny,s.txt,s.line);lk(pend,cx,n.top);const i0=NS.length,y0=n.bot+26;
+    const b=seq(s.a,cx,y0,d+1,[{x:cx,y:n.bot,t:'b',lab:'Oui'}]);const ext=NS.slice(i0);
+    const R=Math.max(cx+80,...ext.map(q=>q.x+xe(q.k)))+16,Lf=Math.min(cx-80,...ext.map(q=>q.x-xe(q.k)))-16;
+    b.pend.forEach(p=>ES.push({d:`M${p.x} ${p.y}V${p.y+16}H${Lf}V${n.mid}H${cx-80}`}));
+    pend=[{x:cx+80,y:n.mid,t:'e',dx:R-cx-80,lab:'Non'}];bot=Math.max(n.bot,b.y+16)}
+   else if(s.t=='rp'){const i0=NS.length,b=seq(s.a,cx,ny,d+1,pend),n=nd('d',cx,b.y+34,s.txt,s.cl);lk(b.pend,cx,n.top);
+    const Lf=Math.min(cx-80,...NS.slice(i0).map(q=>q.x-xe(q.k)))-16;ES.push({d:`M${cx-80} ${n.mid}H${Lf}V${ny-16}H${cx}V${ny}`,lab:'Non',lx:Lf+4,ly:n.mid-5});
+    pend=[{x:cx,y:n.bot,t:'b',lab:'Oui'}];bot=n.bot}
+   else{const n=nd(s.t=='lire'||s.t=='ecr'?'io':'p',cx,ny,s.txt,s.line);lk(pend,cx,n.top);pend=[{x:cx,y:n.bot,t:'b'}];bot=n.bot}}
+  return{y:bot,pend}}
+ nd('t',0,0,'Début',0);const r=seq(P.body,0,72,0,[{x:0,y:38,t:'b'}]),fy=r.y+34;nd('t',0,fy,'Fin',0);lk(r.pend,0,fy);
+ const x0=Math.min(...NS.map(q=>q.x-xe(q.k)),...ES.map(e=>e.lx||0))-40,x1=Math.max(...NS.map(q=>q.x+xe(q.k)))+60,h=fy+80;
+ const C={t:['#bbf7d0','#16a34a'],p:['#bfdbfe','#2563eb'],io:['#a5f3fc','#0891b2'],d:['#fed7aa','#ea580c']};
+ const sh=q=>{const[f,s]=C[q.k],a=`fill="${f}" stroke="${s}" stroke-width="2"`,x=q.x,y=q.y,h=q.h;
+  if(q.k=='t')return`<rect x="${x-60}" y="${y}" width="120" height="${h}" rx="19" ${a}/>`;if(q.k=='p')return`<rect x="${x-W/2}" y="${y}" width="${W}" height="${h}" rx="3" ${a}/>`;
+  if(q.k=='io')return`<polygon points="${x-W/2+12},${y} ${x+W/2+12},${y} ${x+W/2-12},${y+h} ${x-W/2-12},${y+h}" ${a}/>`;return`<polygon points="${x},${y} ${x+80},${y+h/2} ${x},${y+h} ${x-80},${y+h/2}" ${a}/>`};
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} -10 ${x1-x0} ${h}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>`+
+  ES.map(e=>`<path d="${e.d}" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>`+(e.lab?`<text x="${e.lx}" y="${e.ly}" font-size="11" font-weight="700" fill="#475569">${e.lab}</text>`:'')).join('')+
+  NS.map(q=>{const t=q.t.length>24?q.t.slice(0,23)+'…':q.t;return`<g class="fn" data-l="${q.l}" data-k="${q.k}">${sh(q)}<text x="${q.x}" y="${q.y+q.h/2+4}" text-anchor="middle" font-size="12" font-family="monospace" fill="#0f172a">${esc(t)}</text></g>`}).join('')+`</svg>`;return svg}
+const KI={t:'بيضاوي (Oval): بداية الخوارزمية أو نهايتها',p:'مستطيل (Rectangle): معالجة / إسناد قيمة لمتغير',io:'متوازي أضلاع: إدخال (Lire) أو إخراج (Écrire)',d:'معيّن (Diamond): شرط له مخرجان Oui / Non'};
+const mark=(root,l)=>root.querySelectorAll('.fn').forEach(g=>g.classList.toggle('on',l>0&&+g.dataset.l==l));
+/* ===== Highlighting ===== */
+const SG=new Set(['algorithme','debut','fin']),SI=new Set(['lire','ecrire','variables','variable','var','constante','const']),SC=new Set(['si','alors','sinon','finsi','pour','faire','finpour','fintantque','repeter',"jusqu'a",'jusqua','tant']),SO=new Set(['et','ou','non','div','mod','vrai','faux']);
+function hlLine(t){const f=N(t.trim()).split(/[\s(]/)[0];return t.replace(/\/\/.*|"[^"]*"|[\p{L}_][\p{L}\p{N}_']*|\d+(?:\.\d+)?|←|<-|[&<>]/gu,m=>{
+ if(m[0]=='/')return`<i class="c">${esc(m)}</i>`;if(m[0]=='"')return`<i class="s">${esc(m)}</i>`;if(m=='←'||m=='<-')return`<i class="a">${esc(m)}</i>`;if(/^[&<>]$/.test(m))return esc(m);if(/^\d/.test(m))return`<i class="n">${m}</i>`;
+ const w=N(m);return`<i class="${SG.has(w)?'g':SI.has(w)?'b':SC.has(w)||(f=='pour'&&['de','a','pas'].includes(w))||(f=='tant'&&w=='que')?'o':SO.has(w)?'x':TY.has(w)?'t':'v'}">${m}</i>`})}
+const hlAll=c=>c.split('\n').map(hlLine).join('\n');
+/* ===== Content ===== */
+const LS=[
+{a:'هيكل الخوارزمية',f:'Algorithme / Début / Fin',d:'الخوارزمية سلسلة منتهية من التعليمات المرتبة لحل مشكلة. تبدأ بالاسم Algorithme ويقع جسمها بين Début و Fin.',s:'Algorithme Nom\nVariables ...\nDébut\n  instructions\nFin',ex:'Algorithme Salut\nDébut\n  Écrire("Bonjour AlgoLab")\nFin',i:'',er:['نسيان Fin أو Début.','كتابة تعليمات خارج Début…Fin.'],
+ q:[['أي كلمة تُنهي الخوارزمية؟',['Fin','Stop','Sortie','Lire'],0,'Fin تغلق جسم الخوارزمية.'],['أين تُكتب التعليمات التنفيذية؟',['قبل Algorithme','بين Début و Fin','بعد Fin','داخل Variables'],1,'التعليمات تُكتب بين Début و Fin.']]},
+{a:'المتغيرات والأنواع',f:'Variables / Types',d:'المتغير خانة في الذاكرة لها اسم ونوع وقيمة. يجب التصريح به قبل Début. الأنواع: Entier، Réel، Chaîne، Caractère، Booléen. الثابت Constante لا تتغير قيمته.',s:'Variables a, b : Entier\n  nom : Chaîne\nConstante PI = 3.14',ex:'Algorithme Types\nVariables n : Entier\n  x : Réel\n  ok : Booléen\n  nom : Chaîne\nDébut\n  n ← 5\n  x ← 2.5\n  ok ← Vrai\n  nom ← "Ali"\n  Écrire(nom, " ", n, " ", x, " ", ok)\nFin',i:'',er:['استعمال متغير غير مصرَّح به.','إسناد قيمة من نوع مخالف (مثلاً 2.5 إلى Entier).'],
+ q:[['أي نوع يناسب العدد 3.14؟',['Entier','Réel','Chaîne','Booléen'],1,'الأعداد العشرية من نوع Réel.'],['ما قيم النوع Booléen؟',['Vrai / Faux','0 إلى 9','أي نص','أعداد عشرية'],0,'Booléen يأخذ Vrai أو Faux فقط.']]},
+{a:'الإدخال والإخراج',f:'Lire / Écrire',d:'Lire(x) تقرأ قيمة من المستعمل وتخزنها في x. Écrire(...) تعرض نصوصاً وقيماً.',s:'Lire(x)\nÉcrire("نص", x)',ex:'Algorithme Double\nVariables n, d : Entier\nDébut\n  Écrire("Donner n")\n  Lire(n)\n  d ← 2 * n\n  Écrire("Le double = ", d)\nFin',i:'7',er:['Lire على متغير غير مصرَّح.','نسيان علامات التنصيص حول النص.'],
+ q:[['ماذا تفعل Lire(x)؟',['تعرض x','تقرأ قيمة وتخزنها في x','تحذف x','تجمع x'],1,'Lire إدخال: قراءة قيمة ووضعها في x.'],['Écrire("a=", a) تعرض:',['نصاً فقط','قيمة a فقط','النص ثم قيمة a','خطأ'],2,'تعرض النص "a=" متبوعاً بقيمة a.']]},
+{a:'الإسناد',f:'Affectation ←',d:'الإسناد يضع نتيجة تعبير في متغير. يُحسب الطرف الأيمن أولاً ثم يُخزَّن في الأيسر.',s:'variable ← expression',ex:'Algorithme Echange\nVariables a, b, t : Entier\nDébut\n  a ← 3\n  b ← 8\n  t ← a\n  a ← b\n  b ← t\n  Écrire(a, " ", b)\nFin',i:'',er:['كتابة 5 ← a بدل a ← 5.','الخلط بين الإسناد ← والمساواة =.'],
+ q:[['بعد a←5 ثم a←a+1، قيمة a هي:',['5','6','1','خطأ'],1,'a+1 = 6 تُخزَّن في a.'],['لتبادل قيمتي a و b نحتاج إلى:',['متغير مساعد','لا شيء','ثابت','حلقة'],0,'نحفظ a في متغير مساعد t قبل الكتابة فوقه.']]},
+{a:'الشرط',f:'Si / Alors / Sinon',d:'ينفّذ مجموعة تعليمات إذا تحقق الشرط، وإلا ينفّذ فرع Sinon إن وُجد.',s:'Si condition Alors\n  instructions\nSinon\n  instructions\nFinSi',ex:'Algorithme Parite\nVariables n : Entier\nDébut\n  Lire(n)\n  Si n mod 2 = 0 Alors\n    Écrire("pair")\n  Sinon\n    Écrire("impair")\n  FinSi\nFin',i:'7',er:['نسيان FinSi.','استعمال ← داخل الشرط بدل =.'],
+ q:[['كم فرعاً يُنفَّذ في Si…Sinon في كل تشغيل؟',['واحد فقط','الاثنان','لا شيء','ثلاثة'],0,'يُنفَّذ فرع واحد حسب قيمة الشرط.'],['n mod 2 = 1 تعني أن n:',['زوجي','فردي','يساوي 2','أقل من 2'],1,'باقي القسمة على 2 يساوي 1 ⇒ عدد فردي.']]},
+{a:'الحلقة Pour',f:'Pour … Faire',d:'تكرر تعليمات عدداً معلوماً من المرات، والعداد يتغير تلقائياً من البداية إلى النهاية.',s:'Pour i de 1 à N Faire\n  instructions\nFinPour',ex:'Algorithme SommeN\nVariables i, s : Entier\nDébut\n  s ← 0\n  Pour i de 1 à 5 Faire\n    s ← s + i\n  FinPour\n  Écrire("S = ", s)\nFin',i:'',er:['تعديل العداد داخل الحلقة.','نسيان تهيئة المجموع s ← 0.'],
+ q:[['Pour i de 1 à 4 تتكرر:',['3 مرات','4 مرات','5 مرات','بلا نهاية'],1,'القيم 1،2،3،4 ⇒ 4 تكرارات.'],['نستعمل Pour عندما:',['عدد التكرارات معلوم','عدد التكرارات مجهول','لا يوجد شرط','لا توجد متغيرات'],0,'Pour للتكرار المعلوم العدد.']]},
+{a:'الحلقة Tant que',f:'Tant que … Faire',d:'تكرر التعليمات ما دام الشرط صحيحاً، ويُختبر الشرط قبل كل تكرار (قد لا تُنفَّذ أبداً).',s:'Tant que condition Faire\n  instructions\nFinTantQue',ex:'Algorithme Chiffres\nVariables n, c : Entier\nDébut\n  Lire(n)\n  c ← 0\n  Tant que n > 0 Faire\n    n ← n div 10\n    c ← c + 1\n  FinTantQue\n  Écrire(c, " chiffres")\nFin',i:'2024',er:['عدم تغيير متغير الشرط ⇒ حلقة لا نهائية.','عدم تهيئة العداد.'],
+ q:[['يُختبر شرط Tant que:',['قبل كل تكرار','بعد كل تكرار','مرة في النهاية','لا يُختبر'],0,'الاختبار في البداية، لذا قد لا تُنفَّذ الحلقة.'],['إذا لم يتغير الشرط أبداً:',['حلقة لا نهائية','تتوقف','خطأ إملائي','تُنفَّذ مرة'],0,'يبقى الشرط صحيحاً دائماً فلا تتوقف الحلقة.']]},
+{a:'الحلقة Répéter',f:'Répéter … Jusqu\'à',d:'تنفّذ التعليمات ثم تختبر الشرط؛ تتكرر حتى يصبح الشرط صحيحاً. تُنفَّذ مرة واحدة على الأقل.',s:'Répéter\n  instructions\nJusqu\'à condition',ex:`Algorithme Saisie\nVariables n : Entier\nDébut\n  Répéter\n    Écrire("n > 0 ?")\n    Lire(n)\n  Jusqu'à n > 0\n  Écrire("OK ", n)\nFin`,i:'-3 0 5',er:['الخلط بين شرط التوقف وشرط الاستمرار.'],
+ q:[['Répéter تنفّذ الجسم على الأقل:',['مرة واحدة','مرتين','صفر مرة','ثلاث مرات'],0,'الشرط يُختبر بعد التنفيذ.'],['تتوقف الحلقة عندما الشرط بعد Jusqu\'à:',['يصبح صحيحاً','يصبح خاطئاً','يساوي 0','لا يتغير'],0,'تتكرر حتى يتحقق الشرط.']]}];
+const EX=[
+['مجموع عددين','المعطيات: a وb. المطلوب: s = a + b.','Algorithme Somme\nVariables a, b, s : Entier\nDébut\n  Écrire("Donner a et b")\n  Lire(a, b)\n  s ← a + b\n  Écrire("La somme = ", s)\nFin','12 30'],
+['حساب المعدل','المعطيات: 3 نقاط. المطلوب: المعدل.','Algorithme Moyenne\nVariables n1, n2, n3, m : Réel\nDébut\n  Lire(n1, n2, n3)\n  m ← (n1 + n2 + n3) / 3\n  Écrire("Moyenne = ", m)\nFin','12 14 9'],
+['مساحة المستطيل','المعطيات: الطول والعرض. المطلوب: المساحة.','Algorithme Rectangle\nVariables Long, Larg, S : Réel\nDébut\n  Lire(Long, Larg)\n  S ← Long * Larg\n  Écrire("Surface = ", S)\nFin','5 3.5'],
+['زوجي أو فردي','المعطيات: عدد n. المطلوب: نوعه.',LS[4].ex,'7'],
+['العدد الأكبر','المعطيات: a وb. المطلوب: الأكبر.','Algorithme Max\nVariables a, b : Entier\nDébut\n  Lire(a, b)\n  Si a > b Alors\n    Écrire("Max = ", a)\n  Sinon\n    Écrire("Max = ", b)\n  FinSi\nFin','4 9'],
+['ترتيب عددين','المطلوب: ترتيب a وb تصاعدياً.','Algorithme Tri2\nVariables a, b, t : Entier\nDébut\n  Lire(a, b)\n  Si a > b Alors\n    t ← a\n    a ← b\n    b ← t\n  FinSi\n  Écrire(a, " ", b)\nFin','9 4'],
+['مجموع 1 إلى N','المعطيات: N. المطلوب: 1+2+…+N.','Algorithme SommeN\nVariables i, n, s : Entier\nDébut\n  Lire(n)\n  s ← 0\n  Pour i de 1 à n Faire\n    s ← s + i\n  FinPour\n  Écrire("S = ", s)\nFin','10'],
+['جدول الضرب','المعطيات: n. المطلوب: n × 1 … n × 10.','Algorithme Table\nVariables i, n : Entier\nDébut\n  Lire(n)\n  Pour i de 1 à 10 Faire\n    Écrire(n, " x ", i, " = ", n * i)\n  FinPour\nFin','7'],
+['المضروب Factorielle','المعطيات: n. المطلوب: n!','Algorithme Fact\nVariables i, n, f : Entier\nDébut\n  Lire(n)\n  f ← 1\n  Pour i de 2 à n Faire\n    f ← f * i\n  FinPour\n  Écrire(n, "! = ", f)\nFin','5']];
+/* ===== Lessons UI ===== */
+let li=0;const Q={};
+function showL(i){li=i;const L=LS[i];let fl='';try{fl=flow(parse(L.ex))}catch(e){}
+ $('#ls').innerHTML=LS.map((l,j)=>`<button class="${j==i?'on':''}" data-li="${j}">${j+1}. ${l.a}<small>${l.f}</small></button>`).join('');
+ $('#lc').innerHTML=`<h2>${L.a} <span class="fr">${L.f}</span></h2><p>${L.d}</p><h3>الصيغة Syntax</h3><pre class="code">${hlAll(L.s)}</pre><h3>مثال تطبيقي</h3><pre class="code">${hlAll(L.ex)}</pre><p><button class="pri" data-try>▶ جرّب وعدّل في المحاكي</button></p><h3>المخطط الانسيابي</h3><div class="fl">${fl}</div><div class="finfo">اضغط على رمز لشرحه</div><h3>الأخطاء الشائعة</h3><ul class="sol">${L.er.map(e=>`<li>${e}</li>`).join('')}</ul><div id="qz"></div>`;quiz()}
+function quiz(){const L=LS[li],s=Q[li]||(Q[li]={a:{},r:{}});let ok=0,ans=0;const n=L.q.length;
+ const h=L.q.map((q,i)=>{const a=s.a[i],sh=a!==undefined||s.r[i];if(a===q[2])ok++;if(a!==undefined)ans++;
+  return`<div class="q"><p><b>${i+1}.</b> ${q[0]}</p>${q[1].map((o,j)=>`<button class="op${sh?(j==q[2]?' ok':a===j?' ko':''):''}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}<div class="sol">${sh?'💡 '+q[3]:''}</div><button class="sm" data-rv="${i}">👁 كشف الإجابة</button></div>`}).join('');
+ $('#qz').innerHTML=`<h3>اختبار QCM ${$('#grp').checked?'(جماعي: اضغط «كشف» بعد أن يجيب التلاميذ)':''}</h3>${h}<div class="sc">النتيجة: ${ok}/${n} — ${Math.round(100*ok/n)}% ${ans==n?(ok/n>=.5?'✅ ناجح':'❌ أعد المحاولة'):''}</div><button data-rt>↺ إعادة المحاولة</button> <button class="pri" data-nx>التعليمة التالية ⟵</button>`}
+function tab(t){['l','s','e'].forEach(x=>$('#t'+x).hidden=x!=t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+$('#exl').innerHTML=EX.map((e,i)=>`<div class="card"><h3>${i+1}. ${e[0]}</h3><p>${e[1]}</p><pre class="code">${hlAll(e[2])}</pre><p><button class="pri" data-ex="${i}">▶ تشغيل في المحاكي</button></p></div>`).join('');
+/* ===== Simulator ===== */
+const ta=$('#ta');let P,env={},gen=null,io,G,out=[],cur=0,errL=0,done=false,tm=null,prev={};
+function renderEd(){const ls=ta.value.split('\n');$('#hl').innerHTML=ls.map((l,i)=>`<div class="ln${i+1==cur?' cur':''}${i+1==errL?' er':''}">${hlLine(l)||' '}</div>`).join('')}
+function vtable(){const r=Object.values(env);$('#vars').innerHTML=r.length?`<table><tr><th>الاسم<th>النوع<th>القيمة</tr>${r.map(v=>{const s=v.v===undefined?'—':fmt(v.v);const c=prev[v.n]!==undefined&&prev[v.n]!==s;prev[v.n]=s;return`<tr><td dir="ltr">${v.n}<td>${TN[v.ty]}<td class="${c?'ch':''}">${s}</tr>`}).join('')}</table>`:'<small>شغّل الخوارزمية لتظهر المتغيرات</small>'}
+function paint(){renderEd();mark($('#fl2'),cur);vtable();$('#out').textContent=out.join('\n')}
+function stop(){clearInterval(tm);tm=null}
+function fail(e){const m=(e&&e.msg)||String(e);errL=(e&&e.line)||0;$('#err').textContent='⚠ '+(errL?'السطر '+errL+': ':'')+m;stop();gen=null;paint();return false}
+function init(){errL=0;$('#err').textContent='';prev={};
+ try{P=parse(ta.value);env={};P.decl.forEach(d=>{env[d.n.toLowerCase()]={n:d.n,ty:d.ty}});P.consts.forEach(c=>{const v=c.f(env);env[c.n.toLowerCase()]={n:c.n,ty:'const',v}})}catch(e){return fail(e)}
+ const tk=$('#inp').value.trim().split(/[\s,;]+/).filter(Boolean);let ip=0;out=[];G={n:0};io={inp:()=>tk[ip++],out:s=>out.push(s)};gen=ex(P.body,env,io,G);cur=0;done=false;return true}
+function step(){if(!gen||done){if(!init())return false}
+ try{const r=gen.next();if(r.done){done=true;cur=0;paint();$('#err').style.color='var(--gr)';$('#err').textContent='✓ انتهى التنفيذ';setTimeout(()=>$('#err').style.color='',50);return false}cur=r.value}catch(e){return fail(e)}paint();return true}
+function run(){if(tm)return;if(!gen||done){if(!init())return}tm=setInterval(()=>{if(!step())stop()},1150-100*$('#spd').value)}
+function reset(){stop();gen=null;done=false;out=[];cur=0;env={};errL=0;$('#err').textContent='';paint()}
+function refl(){try{$('#fl2').innerHTML=flow(parse(ta.value))}catch(e){}mark($('#fl2'),cur)}
+$('#run').onclick=run;$('#stp').onclick=()=>{stop();step()};$('#pse').onclick=stop;$('#rst').onclick=()=>{reset();refl()};$('#spd').onchange=()=>{if(tm){stop();run()}};
+$('#prd').onchange=e=>{const on=e.target.checked;$('#rev').hidden=!on;['#vars','#out'].forEach(s=>$(s).classList.toggle('hid',on))};
+$('#rev').onclick=()=>['#vars','#out'].forEach(s=>$(s).classList.toggle('hid'));
+let z=1;$('#zi').onclick=()=>$('#fl2').style.setProperty('--z',z+=.25);$('#zo').onclick=()=>$('#fl2').style.setProperty('--z',z=Math.max(.5,z-.25));
+ta.addEventListener('input',()=>{ST.set('code',ta.value);reset();clearTimeout(ta._t);ta._t=setTimeout(refl,300)});
+ta.addEventListener('scroll',()=>{$('#hl').style.transform=`translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`});
+ta.addEventListener('keydown',e=>{if(e.key=='Tab'){e.preventDefault();document.execCommand('insertText',false,'  ')}});
+function loadEx(c,i){ta.value=c;$('#inp').value=i||'';ST.set('code',c);tab('s');reset();refl()}
+/* ===== Global events ===== */
+document.addEventListener('click',e=>{const g=e.target.closest('.fn');if(g){const f=g.closest('.fl').nextElementSibling;if(f)f.textContent='ℹ️ '+KI[g.dataset.k]}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t)tab(d.t);else if(d.li)showL(+d.li);else if(b.hasAttribute('data-try'))loadEx(LS[li].ex,LS[li].i);else if(d.ex)loadEx(EX[d.ex][2],EX[d.ex][3]);
+ else if(d.j!==undefined){if($('#grp').checked)return;const s=Q[li];if(s.a[d.i]===undefined){s.a[d.i]=+d.j;quiz()}}
+ else if(d.rv!==undefined){Q[li].r[d.rv]=1;quiz()}else if(b.hasAttribute('data-rt')){delete Q[li];quiz()}else if(b.hasAttribute('data-nx'))showL(Math.min(li+1,LS.length-1));
+ else if(d.a)act(d.a)});
+$('#th').onclick=()=>{const r=document.documentElement,dk=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark';r.dataset.theme=dk?'light':'dark';ST.set('th',r.dataset.theme)};
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#teach').onclick=()=>{const on=document.body.classList.toggle('tm');$('#teach').classList.toggle('on',on);document.documentElement.style.fontSize=on?'20px':''};
+$('#grp').onchange=()=>$('#qz')&&quiz();
+/* ===== Teacher tools ===== */
+let tool='ptr',pin=false,fs=16,tsec=0,tint=null;const cv=$('#cv'),cc=cv.getContext('2d'),spo=$('#spo');
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+function act(a){if(a=='sp')toggleSp();else if(a=='pin'){pin=!pin;$('[data-a=pin]').classList.toggle('on',pin)}
+ else if(a=='ptr'||a=='pen'||a=='er'){tool=a;cv.style.pointerEvents=a=='ptr'?'none':'auto';cv.style.cursor=a=='pen'?'crosshair':'cell';$$('[data-a=pen],[data-a=er]').forEach(x=>x.classList.toggle('on',x.dataset.a==tool))}
+ else if(a=='clr')cc.clearRect(0,0,cv.width,cv.height);else if(a=='hs'){document.body.classList.toggle('hs');$('[data-a=hs]').classList.toggle('on')}
+ else if(a=='fp'||a=='fm'){fs=Math.max(12,Math.min(32,fs+(a=='fp'?2:-2)));document.documentElement.style.fontSize=fs+'px'}
+ else if(a=='nv'){tab('l');showL(Math.min(li+1,LS.length-1))}else if(a=='pv'){tab('l');showL(Math.max(li-1,0))}
+ else if(a=='tmr'){if(tint){clearInterval(tint);tint=null;$('#tmr').textContent='⏱'}else{tsec=0;tint=setInterval(()=>{tsec++;$('#tmr').textContent='⏱ '+String(tsec/60|0).padStart(2,'0')+':'+String(tsec%60).padStart(2,'0')},1000)}}}
+function toggleSp(){const on=spo.style.display!='block';spo.style.display=on?'block':'none';$('#spset').style.display=on?'flex':'none';$('[data-a=sp]').classList.toggle('on',on)}
+addEventListener('pointermove',e=>{if(spo.style.display=='block'&&!pin){spo.style.setProperty('--x',e.clientX+'px');spo.style.setProperty('--y',e.clientY+'px')}});
+$('#s1').oninput=e=>spo.style.setProperty('--r',e.target.value+'px');$('#s2').oninput=e=>spo.style.setProperty('--d',e.target.value/100);$('#s3').oninput=e=>spo.style.setProperty('--b',e.target.value+'px');
+let dr=false;cv.addEventListener('pointerdown',e=>{dr=true;cc.beginPath();cc.moveTo(e.clientX,e.clientY)});
+cv.addEventListener('pointermove',e=>{if(!dr)return;cc.globalCompositeOperation=tool=='er'?'destination-out':'source-over';cc.lineWidth=tool=='er'?28:4;cc.lineCap='round';cc.strokeStyle='#ef4444';cc.lineTo(e.clientX,e.clientY);cc.stroke()});
+addEventListener('pointerup',()=>dr=false);
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key=='s'||e.key=='S')toggleSp();if(e.key=='f'||e.key=='F')act('pin')});
+/* ===== Boot ===== */
+const th=ST.get('th','');if(th)document.documentElement.dataset.theme=th;
+ta.value=ST.get('code',EX[6][2]);$('#inp').value=ST.get('code',null)?'':EX[6][3];
+showL(0);renderEd();refl();vtable();
+</script></body></html>
